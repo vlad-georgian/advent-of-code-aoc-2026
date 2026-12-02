@@ -15,9 +15,9 @@
     "scripts": {
         "check": "vp check",
         "prepare": "vp config",
-        "start": "npm run start:bun",
+        "start": "vp run start:node",
         "start:bun": "bun ./src/index.ts",
-        "start:node": "tsx ./src/index.ts",
+        "start:node": "node ./src/index.ts",
         "test": "vp test"
     },
     "devDependencies": {

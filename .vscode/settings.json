@@ -21,6 +21,6 @@
         "source.fixAll.oxc": "explicit"
     },
     "[json]": {
-        "editor.defaultFormatter": "vscode.json-language-features"
+        "editor.defaultFormatter": "oxc.oxc-vscode"
     }
 }
