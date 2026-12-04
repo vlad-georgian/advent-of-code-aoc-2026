@@ -1,8 +1,10 @@
 export type Node = { id: number; count: number }
 
 export function shiftAndInsert<T>(collection: T[], item: T, position: number) {
-    for (let swapIndex = collection.length; swapIndex > position; swapIndex--) {
-        collection[swapIndex] = collection[swapIndex - 1]
+    collection.push(collection[collection.length - 1]!)
+
+    for (let swapIndex = collection.length - 1; swapIndex > position; swapIndex--) {
+        collection[swapIndex] = collection[swapIndex - 1]!
     }
 
     collection[position] = item

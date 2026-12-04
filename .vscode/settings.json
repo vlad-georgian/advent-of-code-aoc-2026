@@ -23,5 +23,8 @@
     "[json]": {
         "editor.defaultFormatter": "oxc.oxc-vscode"
     },
-    "js/ts.tsdk.path": "node_modules\\typescript"
+    "js/ts.tsdk.path": "node_modules\\typescript",
+    "[jsonc]": {
+        "editor.defaultFormatter": "oxc.oxc-vscode"
+    }
 }
