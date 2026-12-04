@@ -1,13 +1,17 @@
+import path from 'node:path'
+
+import * as dayOne from './day-1/index.ts'
+
 export type Dataset = 'sample' | 'input'
-export const datasetsRootPath = 'datasets/'
+export const datasetsRootPath = path.join(import.meta.dirname, '..', 'datasets')
 type SolutionOutput = (string | number)[]
 type GeneratorOutput = AsyncGenerator<SolutionOutput, SolutionOutput> | Generator<SolutionOutput, SolutionOutput>
-type Solution = {
+type Resolver = {
     solve: (data: string, optimal?: boolean, dataset?: Dataset) => GeneratorOutput
 }
-export type SolutionMetadata = { dataset?: string; day: number; solution: Solution }
+export type ResolverMetadata = { dataset?: string; day: number; resolver: Resolver }
 
-export const solutions: { [key in Dataset]: SolutionMetadata[] } = {
-    sample: [],
-    input: [],
+export const resolvers: { [key in Dataset]: ResolverMetadata[] } = {
+    sample: [{ resolver: dayOne, day: 1 }],
+    input: [{ resolver: dayOne, day: 1 }],
 }
