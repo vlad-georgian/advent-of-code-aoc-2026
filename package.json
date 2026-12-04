@@ -15,8 +15,8 @@
     "scripts": {
         "check": "vp check",
         "prepare": "vp config",
-        "start": "vp run start:node",
-        "start:bun": "bun ./src/index.ts",
+        "start": "node ./scripts/index.ts",
+        "start:bun": "bun run --bun ./src/index.ts",
         "start:node": "node ./src/index.ts",
         "test": "vp test"
     },
@@ -35,5 +35,8 @@
             "version": "1.4.5",
             "onFail": "download"
         }
+    },
+    "engines": {
+        "node": ">=22.18"
     }
 }

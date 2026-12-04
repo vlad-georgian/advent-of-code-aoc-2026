@@ -1,6 +1,5 @@
 # Editor configuration, see https://editorconfig.org
 root = true
-git ad
 [*]
 charset = utf-8
 indent_style = space

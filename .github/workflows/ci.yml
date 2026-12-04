@@ -15,7 +15,7 @@ jobs:
         steps:
             - uses: actions/checkout@v7
             - uses: voidzero-dev/setup-vp@v1.22.0
-            - with:
+              with:
                   node-version-file: '.node-version'
                   cache: true
 
@@ -27,7 +27,7 @@ jobs:
         steps:
             - uses: actions/checkout@v7
             - uses: voidzero-dev/setup-vp@v1.22.0
-            - with:
+              with:
                   node-version-file: '.node-version'
                   cache: true
 
