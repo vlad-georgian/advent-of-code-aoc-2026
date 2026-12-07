@@ -1,6 +1,7 @@
 import path from 'node:path'
 
 import * as dayOne from './day-1/index.ts'
+import * as dayTwo from './day-2/index.ts'
 
 export type Dataset = 'sample' | 'input'
 export const datasetsRootPath = path.join(import.meta.dirname, '..', 'datasets')
@@ -12,6 +13,12 @@ type Resolver = {
 export type ResolverMetadata = { dataset?: string; day: number; resolver: Resolver }
 
 export const resolvers: { [key in Dataset]: ResolverMetadata[] } = {
-    sample: [{ resolver: dayOne, day: 1 }],
-    input: [{ resolver: dayOne, day: 1 }],
+    sample: [
+        { resolver: dayOne, day: 1 },
+        { resolver: dayTwo, day: 2 },
+    ],
+    input: [
+        { resolver: dayOne, day: 1 },
+        { resolver: dayTwo, day: 2 },
+    ],
 }
