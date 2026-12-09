@@ -30,6 +30,7 @@ export default defineConfig({
         sortPackageJson: {
             sortScripts: true,
         },
+        endOfLine: 'lf',
         sortImports: {
             groups: [
                 'type-import',
