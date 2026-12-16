@@ -7,7 +7,7 @@ import { partOneBrute } from './brute-force/part-one.ts'
 import { partTwoBrute } from './brute-force/part-two.ts'
 import { partOneHeap } from './heap/part-one-max-heap.ts'
 import { partTwoHeap } from './heap/part-two-min-heap.ts'
-import * as dayOneHarness from './index.ts'
+import * as harness from './index.ts'
 import { partOneSortedInsert } from './sorted-insert/part-one.ts'
 import { partTwoSortedInsert } from './sorted-insert/part-two.ts'
 
@@ -19,7 +19,7 @@ describe('Day 1: Dusty Shed - Sample dataset', async () => {
     let lines: string[] = []
 
     beforeEach(async () => {
-        lines = dayOneHarness.parse(data)
+        lines = harness.parse(data)
     })
 
     it('should solve part 1 using the brute force approach', () => {
@@ -65,7 +65,7 @@ describe('Day 1: Secret entrance - Input dataset', async () => {
     let lines: string[] = []
 
     beforeEach(async () => {
-        lines = dayOneHarness.parse(data)
+        lines = harness.parse(data)
     })
 
     it('should solve part 1 using the brute force approach', () => {

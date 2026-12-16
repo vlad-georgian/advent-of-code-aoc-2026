@@ -6,7 +6,6 @@ export function partTwoBrute(maps: string[][][]): number[] {
     let squares: number[] = []
 
     for (const [mapIndex, map] of maps.entries()) {
-        // console.log('new square', mapIndex)
         squares[mapIndex] = countSquares(map)
     }
 

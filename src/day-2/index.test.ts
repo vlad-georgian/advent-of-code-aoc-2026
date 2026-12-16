@@ -3,7 +3,7 @@ import path from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { datasetsRootPath } from '../dataset.ts'
-import * as dayOneHarness from './index.ts'
+import * as harness from './index.ts'
 import { partOneBrute } from './part-one.ts'
 import { partTwoBrute } from './part-two.ts'
 
@@ -15,7 +15,7 @@ describe('Day 2: Fulminating Farmland - Sample dataset', async () => {
     let lines: string[] = []
 
     beforeEach(async () => {
-        lines = dayOneHarness.parse(data)
+        lines = harness.parse(data)
     })
 
     it('should solve part 1 using the brute force approach', () => {
@@ -37,7 +37,7 @@ describe('Day 2: Fulminating Farmland - Input dataset', async () => {
     let lines: string[] = []
 
     beforeEach(async () => {
-        lines = dayOneHarness.parse(data)
+        lines = harness.parse(data)
     })
 
     it('should solve part 1 using the brute force approach', () => {
