@@ -1,15 +1,23 @@
+import { definePuzzle } from '../puzzle.ts'
 import { partOneBrute } from './part-one.ts'
 import { partTwoBrute } from './part-two.ts'
 
-function parse(input: string): string[] {
+export function parse(input: string): string[] {
     return input.toString().trimEnd().split(/\r?\n/)
 }
 
-function* solve(input: string): Generator<(string | number)[]> {
-    const lines = parse(input)
-
-    yield ['Day 2: Fulminating Farmland - Part 1 (Brute force)', 'Distance', partOneBrute(lines).join(',')]
-    return ['Day 2: Fulminating Farmland - Part 2 (Brute force)', 'Distance', partTwoBrute(lines).join(',')]
-}
-
-export { parse, solve }
+export default definePuzzle({
+    day: 2,
+    title: 'Fulminating Farmland',
+    parse,
+    parts: {
+        1: {
+            answerLabel: 'Distance',
+            approaches: [{ name: 'Brute force', solve: partOneBrute }],
+        },
+        2: {
+            answerLabel: 'Distance',
+            approaches: [{ name: 'Brute force', solve: partTwoBrute }],
+        },
+    },
+})

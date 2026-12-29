@@ -1,17 +1,12 @@
-import * as fs from 'node:fs/promises'
-import path from 'node:path'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vite-plus/test'
 
-import { datasetsRootPath } from '../dataset.ts'
+import { readDataset } from '../dataset.ts'
 import * as harness from './index.ts'
 import { partOneBrute } from './part-one.ts'
 import { partTwoBrute } from './part-two.ts'
 
-const datasetPath = path.join(datasetsRootPath, 'day-3')
-
 describe('Day 3: Foggy Forest - Sample dataset', async () => {
-    const dataRaw = await fs.readFile(path.join(datasetPath, 'sample.txt'))
-    const data = dataRaw.toString()
+    const data = await readDataset(3, 'sample')
     let lines: string[][][] = []
 
     beforeEach(async () => {
@@ -32,8 +27,7 @@ describe('Day 3: Foggy Forest - Sample dataset', async () => {
 })
 
 describe('Day 3: Foggy Forest - Input dataset', async () => {
-    const dataRaw = await fs.readFile(`${datasetPath}/input.txt`)
-    const data = dataRaw.toString()
+    const data = await readDataset(3, 'input')
     let lines: string[][][] = []
 
     beforeEach(async () => {

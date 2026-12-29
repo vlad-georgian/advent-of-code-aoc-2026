@@ -1,8 +1,6 @@
-import * as fs from 'node:fs/promises'
-import path from 'node:path'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vite-plus/test'
 
-import { datasetsRootPath } from '../dataset.ts'
+import { readDataset } from '../dataset.ts'
 import { partOneBrute } from './brute-force/part-one.ts'
 import { partTwoBrute } from './brute-force/part-two.ts'
 import { partOneHeap } from './heap/part-one-max-heap.ts'
@@ -11,11 +9,8 @@ import * as harness from './index.ts'
 import { partOneSortedInsert } from './sorted-insert/part-one.ts'
 import { partTwoSortedInsert } from './sorted-insert/part-two.ts'
 
-const datasetPath = path.join(datasetsRootPath, 'day-1')
-
 describe('Day 1: Dusty Shed - Sample dataset', async () => {
-    const dataRaw = await fs.readFile(path.join(datasetPath, 'sample.txt'))
-    const data = dataRaw.toString()
+    const data = await readDataset(1, 'sample')
     let lines: string[] = []
 
     beforeEach(async () => {
@@ -60,8 +55,7 @@ describe('Day 1: Dusty Shed - Sample dataset', async () => {
 })
 
 describe('Day 1: Secret entrance - Input dataset', async () => {
-    const dataRaw = await fs.readFile(`${datasetPath}/input.txt`)
-    const data = dataRaw.toString()
+    const data = await readDataset(1, 'input')
     let lines: string[] = []
 
     beforeEach(async () => {

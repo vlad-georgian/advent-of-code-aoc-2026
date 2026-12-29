@@ -1,7 +1,8 @@
+import { definePuzzle } from '../puzzle.ts'
 import { partOneBrute } from './part-one.ts'
 import { partTwoBrute } from './part-two.ts'
 
-function parse(input: string): string[][][] {
+export function parse(input: string): string[][][] {
     const maps: string[][][] = []
 
     // Interprets blank lines as a separator between maps
@@ -19,11 +20,18 @@ function parse(input: string): string[][][] {
     return maps
 }
 
-function* solve(input: string): Generator<(string | number)[]> {
-    const maps = parse(input)
-
-    yield ['Day 3: Foggy Forest - Part 1 (Brute force)', 'Squares', partOneBrute(maps).join(',')]
-    return ['Day 3: Foggy Forest - Part 2 (Brute force)', 'Squares', partTwoBrute(maps).join(',')]
-}
-
-export { parse, solve }
+export default definePuzzle({
+    day: 3,
+    title: 'Foggy Forest',
+    parse,
+    parts: {
+        1: {
+            answerLabel: 'Squares',
+            approaches: [{ name: 'Brute force', solve: partOneBrute }],
+        },
+        2: {
+            answerLabel: 'Squares',
+            approaches: [{ name: 'Brute force', solve: partTwoBrute }],
+        },
+    },
+})

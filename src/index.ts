@@ -1,7 +1,7 @@
-import * as fs from 'node:fs/promises'
-import path from 'node:path'
+import type { Dataset, Part } from './puzzle.ts'
 
-import { datasetsRootPath, resolvers, type Dataset } from './dataset.ts'
+import { readDataset } from './dataset.ts'
+import { puzzles } from './registry.ts'
 
 type SolutionFilters = {
     days?: number[]
@@ -86,45 +86,35 @@ function processFilters(filtersRaw?: string[]): SolutionFilters {
 }
 
 async function solve(dataset: Dataset, filters: SolutionFilters) {
-    if (!dataset?.length) {
-        throw new Error('No input file specified!')
-    }
-
-    let resolversActive = resolvers[dataset]
-
-    if (filters.days?.length) {
-        resolversActive = resolversActive.filter(({ day }) => filters.days!.includes(day))
-    }
+    const parts: Part[] = [1, 2]
 
     performance.mark(dataset)
 
-    for (const resolverMetadata of resolversActive) {
-        performance.mark('solution')
+    for (const puzzle of puzzles.filter(({ day }) => filters.days!.includes(day))) {
+        for (const part of parts) {
+            performance.mark('parse-start')
+            const raw = await readDataset(puzzle.day, dataset, part)
+            let attempts = await puzzle.prepare(part, raw, dataset)
+            const { duration } = performance.measure('parse', 'parse-start')
+            console.info(`Day ${puzzle.day}: ${puzzle.title} - Parse in ${duration.toFixed(2)}ms`)
 
-        const resolverPath: string = path.join(datasetsRootPath, `day-${resolverMetadata.day}`, `${resolverMetadata.dataset || dataset}.txt`)
-        const dataRaw = await fs.readFile(resolverPath)
-        const data = dataRaw.toString()
-        const solutions = resolverMetadata.resolver.solve(data, filters.optimal, dataset)
+            if (filters.optimal && attempts.some(({ optimal }) => optimal)) {
+                attempts = attempts.filter(({ optimal }) => optimal)
+            }
 
-        while (true) {
-            performance.mark('solution-start')
+            for (const { name, run } of attempts) {
+                performance.mark('attempt-start')
+                const answer = await run()
+                const { duration } = performance.measure('attempt', 'attempt-start')
 
-            const resultRaw = solutions.next()
-            const result = resultRaw instanceof Promise ? await resultRaw : resultRaw
-            let deltaSolution = performance.measure('solution', 'solution-start')
-
-            const [day, resultType, resultValue, ...rest] = result.value
-            const restCombined = !rest?.length ? '' : (rest || []).join(' ') + ' '
-
-            console.info(`${day} -> ${resultType}: ${resultValue} ${restCombined}in ${deltaSolution.duration.toFixed(2)}ms`)
-
-            if (result.done) {
-                break
+                console.info(
+                    `Day ${puzzle.day}: ${puzzle.title} - Part ${part} (${name}) -> ${puzzle.answerLabels[part]}: ${[answer].flat().join(',')} in ${duration.toFixed(2)}ms`,
+                )
             }
         }
     }
 
-    const deltaSet = performance.measure('set', dataset)
+    const deltaSet = performance.measure('dataset', dataset)
 
     console.info(`Time(with input processing): ${deltaSet.duration.toFixed(2)}ms`)
 }

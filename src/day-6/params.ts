@@ -1,4 +1,4 @@
-import type { Dataset } from '../dataset.ts'
+import type { Dataset } from '../puzzle.ts'
 import type { Coords } from './shared.ts'
 
 export type LightingSystem = {

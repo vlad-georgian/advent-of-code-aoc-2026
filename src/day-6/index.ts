@@ -1,12 +1,11 @@
-import type { Dataset } from '../dataset.ts'
-
+import { definePuzzle } from '../puzzle.ts'
 import { partOneBFSFourCorners } from './bfs-4/part-one.ts'
 import { partTwoBFSFourCorners } from './bfs-4/part-two.ts'
 import { partOneBFSTwoCorners } from './bfs-optimized/part-one.ts'
 import { partTwoBFSTwoCorners } from './bfs-optimized/part-two.ts'
 import { daySixPartTwoParams } from './params.ts'
 
-function parse(input: string): Map<number, number[]> {
+export function parse(input: string): Map<number, number[]> {
     const connectionsRaw = input.toString().trimEnd().split(/\r?\n/)
     let connections = new Map<number, number[]>()
 
@@ -15,7 +14,6 @@ function parse(input: string): Map<number, number[]> {
         const matches = connection.match(/^(?<light>\d+)-(?<lights>\d+[,\d+]*)$/)
 
         if (!matches?.groups) {
-            console.log(matches)
             throw new Error(`Invalid line: ${connection}`)
         }
 
@@ -34,29 +32,28 @@ function parse(input: string): Map<number, number[]> {
     return connections
 }
 
-function* solve(input: string, optimal: boolean = false, dataset?: Dataset): Generator<(string | number)[]> {
-    const connections = parse(input)
-    dataset = dataset || 'sample'
-
-    if (!optimal) {
-        yield ['Day 6: Obscured Airfield - Part 1 (BFS - 4 corners)', 'Square middle', partOneBFSFourCorners(connections)]
-    }
-
-    yield ['Day 6: Obscured Airfield - Part 1 (BFS - 2 corners, optimized)', 'Square middle', partOneBFSTwoCorners(connections)]
-
-    if (!optimal) {
-        yield [
-            'Day 6: Obscured Airfield - Part 2 (BFS - 4 corners)',
-            `Coordinates for light '${daySixPartTwoParams[dataset].targetLight}'`,
-            partTwoBFSFourCorners(connections, daySixPartTwoParams[dataset]).join(','),
-        ]
-    }
-
-    return [
-        'Day 6: Obscured Airfield - Part 2 (BFS - 2 corners, optimized)',
-        `Coordinates for light '${daySixPartTwoParams[dataset].targetLight}'`,
-        partTwoBFSTwoCorners(connections, daySixPartTwoParams[dataset]).join(','),
-    ]
-}
-
-export { parse, solve }
+export default definePuzzle({
+    day: 6,
+    title: 'Obscured Airfield',
+    parse,
+    parts: {
+        1: {
+            answerLabel: 'Square middle',
+            approaches: [
+                { name: 'BFS - 4 corners', solve: partOneBFSFourCorners },
+                { name: 'BFS - 2 corners, optimized', optimal: true, solve: partOneBFSTwoCorners },
+            ],
+        },
+        2: {
+            answerLabel: 'Target light coordinates',
+            approaches: [
+                { name: 'BFS - 4 corners', solve: (connections, dataset) => partTwoBFSFourCorners(connections, daySixPartTwoParams[dataset]) },
+                {
+                    name: 'BFS - 2 corners, optimized',
+                    optimal: true,
+                    solve: (connections, dataset) => partTwoBFSTwoCorners(connections, daySixPartTwoParams[dataset]),
+                },
+            ],
+        },
+    },
+})
